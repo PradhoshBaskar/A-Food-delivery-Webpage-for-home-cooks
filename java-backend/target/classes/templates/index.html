@@ -1,0 +1,68 @@
+Landing page with hero, popular categories, highlighted trust banner and sample grid 
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="layout :: content">
+  <body>
+    <section class="hero">
+      <div>
+        <div class="badge">Fresh • Local • Homemade</div>
+        <h1 class="hero-title text-balance">Order homemade cakes, pancakes, muffins, sweets, and curries near you</h1>
+        <p class="hero-sub">Discover trusted home bakers and home cooks. Fresh, local, and made with care.</p>
+        <div class="search">
+          <input placeholder="Search for dishes or cooks" />
+          <a class="btn">Search</a>
+        </div>
+      </div>
+    </section>
+
+    <section style="margin: 16px 0;">
+      <h2 style="font-size:20px; font-weight:800; margin: 8px 0;">Popular categories</h2>
+      <div class="row">
+        <div class="category-chip" data-cat="Cakes" onclick="pickCategory('Cakes')">Cakes</div>
+        <div class="category-chip" data-cat="Pancakes" onclick="pickCategory('Pancakes')">Pancakes</div>
+        <div class="category-chip" data-cat="Muffins" onclick="pickCategory('Muffins')">Muffins</div>
+        <div class="category-chip" data-cat="Sweets" onclick="pickCategory('Sweets')">Sweets</div>
+        <div class="category-chip" data-cat="NorthIndianCurries" onclick="pickCategory('NorthIndianCurries')">Indian Curries</div>
+      </div>
+
+      <div id="trust-banner" class="banner" style="display:none; margin-top:12px;">
+        Discover trusted home bakers and home cooks around your area. Fresh, local, and made with care.
+      </div>
+    </section>
+
+    <section style="margin: 12px 0;">
+      <h2 style="font-size:20px; font-weight:800; margin: 8px 0;">Today’s picks</h2>
+      <div class="grid">
+        <div class="card">
+          <img src="/placeholder.svg?height=140&width=240" alt="Chocolate Truffle Cake" style="width:100%; border-radius:10px;"/>
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-top:8px;">
+            <div>
+              <div style="font-weight:800;">Chocolate Truffle Cake</div>
+              <div class="notice">Cakes • by Anita</div>
+            </div>
+            <a class="btn">₹899</a>
+          </div>
+        </div>
+        <div class="card">
+          <img src="/placeholder.svg?height=140&width=240" alt="Blueberry Pancakes" style="width:100%; border-radius:10px;"/>
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-top:8px;">
+            <div>
+              <div style="font-weight:800;">Blueberry Pancakes</div>
+              <div class="notice">Pancakes • by Anita</div>
+            </div>
+            <a class="btn">₹399</a>
+          </div>
+        </div>
+        <div class="card">
+          <img src="/placeholder.svg?height=140&width=240" alt="Paneer Butter Masala" style="width:100%; border-radius:10px;"/>
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-top:8px;">
+            <div>
+              <div style="font-weight:800;">Paneer Butter Masala</div>
+              <div class="notice">Curries • by Anita</div>
+            </div>
+            <a class="btn">₹499</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </body>
+</html>

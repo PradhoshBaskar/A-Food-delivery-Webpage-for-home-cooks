@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Login - From MY Kitchen</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <section style="display:grid; place-items:center; min-height:60vh;">
+      <div class="card" style="width:min(480px, 100%);">
+        <h2 style="font-weight:900; font-size:22px; margin-bottom:8px;">Sign in</h2>
+        <form class="form" method="post" action="/perform_login">
+          <input class="input" type="email" name="username" placeholder="Email" value="customer@example.com" />
+          <input class="input" type="password" name="password" placeholder="Password" value="password" />
+          <button class="btn" type="submit" style="width:100%;">Sign in as Customer</button>
+          <div class="notice" th:if="${error}">Login failed. Check your credentials.</div>
+        </form>
+
+        <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn secondary" onclick="setPortal('customer')">Customer</button>
+          <button class="btn secondary" onclick="setPortal('cook')">Home Cook</button>
+          <button class="btn secondary" onclick="setPortal('admin')">Admin</button>
+        </div>
+        <div id="cook-warning" class="notice" style="display:none; margin-top:6px; color:var(--accent); font-weight:700;">
+          make sure it is not your coustomer account
+        </div>
+
+        <form id="portal-form" method="post" action="/set-portal" style="display:none;">
+          <input id="portal" name="portal" value="customer" />
+        </form>
+
+        <div class="notice" style="margin-top:10px;">
+          Tip: dev users — customer@example.com / cook@example.com / admin@example.com — password: password
+        </div>
+      </div>
+    </section>
+  </body>
+</html>

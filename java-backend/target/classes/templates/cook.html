@@ -1,0 +1,40 @@
+Cook dashboard to add/manage items 
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="layout :: content">
+  <body>
+    <div class="row" style="align-items:flex-start;">
+      <div class="card" style="flex:1; min-width:320px;">
+        <h3 style="font-weight:900; font-size:18px; margin-bottom:6px;">Add food</h3>
+        <form method="post" action="/cook/add" class="form">
+          <input class="input" name="name" placeholder="Name (e.g., Chocolate Truffle Cake)" required />
+          <select class="input" name="category">
+            <option th:each="c: ${categories}" th:value="${c}" th:text="${c}"></option>
+          </select>
+          <input class="input" name="imageUrl" placeholder="Image URL (or use /placeholder.svg?height=140&width=240&query=...)" required />
+          <input class="input" name="priceCents" placeholder="Price in cents (e.g., 8999)" type="number" min="100" required />
+          <textarea class="input" name="description" placeholder="Short description"></textarea>
+          <button class="btn" type="submit">Save item</button>
+        </form>
+      </div>
+
+      <div class="card" style="flex:2; min-width:320px;">
+        <h3 style="font-weight:900; font-size:18px; margin-bottom:6px;">My catalogue</h3>
+        <table class="table" th:if="${myItems}">
+          <thead><tr><th>Name</th><th>Category</th><th>Price</th><th></th></tr></thead>
+          <tbody>
+            <tr th:each="it: ${myItems}">
+              <td th:text="${it.name}">name</td>
+              <td th:text="${it.category}">cat</td>
+              <td th:text="${'₹' + (it.priceCents/100)}">price</td>
+              <td>
+                <form method="post" th:action="@{'/cook/delete/' + ${it.id}}">
+                  <button class="btn secondary" type="submit">Delete</button>
+                </form>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </body>
+</html>
